@@ -5,30 +5,30 @@ import pandas as pd
 from warnings import warn
 
 # ==========================================
-# 1. Загрузка данных
+# 1. Loading data
 # ==========================================
 
 def load_data_from_csv(filepath):
     """
-    Считывает CSV файл. 
-    Предполагается, что последняя колонка — это целевая переменная Y,
-    а все предыдущие — входные параметры X.
+    Reads a CSV file. 
+    It is assumed that the last column is the target variable Y,
+    and all the preceding ones are the input parameters X.
     """
-    # Загружаем данные (pandas автоматически обработает первую строку как заголовок)
+    # Load the data (pandas will automatically treat the first row as the header)
     df = pd.read_csv(filepath)
     
-    # Преобразуем в numpy массивы
+    # Convert to numpy arrays
     data = df.values
-    X = data[:, :-1]  # Все колонки кроме последней
-    Y = data[:, -1]   # Только последняя колонка
+    X = data[:, :-1]  # All columns except the last one
+    Y = data[:, -1]   # Only the last column
     
-    # Сохраним названия колонок для удобства (если понадобится)
+    # Save the column names for convenience (in case they are needed)
     feature_names = df.columns[:-1].tolist()
     
     return X, Y, feature_names
 
 # ==========================================
-# 2. Математика RSA (полностью автономная)
+# 2. RSA mathematics (fully self-contained)
 # ==========================================
 
 def empiricalcdf(x, xx):
@@ -164,7 +164,7 @@ def split_sample(Y, ngroup=10):
 
 def rsa_pairwise_distances(X, Y, ngroup=10):
     """
-    Вычисляет матрицу попарных KS-расстояний (MVD).
+    Computes the matrix of pairwise KS distances (MVD).
     """
     X = np.asarray(X)
     Y = np.asarray(Y).flatten()
@@ -173,11 +173,11 @@ def rsa_pairwise_distances(X, Y, ngroup=10):
     idx, _, _, ngroup_eff = split_sample(Y, ngroup)
     
     if ngroup_eff < ngroup:
-        warn(f"Использовано {ngroup_eff} групп вместо {ngroup} из-за повторяющихся значений Y.")
+        warn(f"Used {ngroup_eff} groups instead of {ngroup} due to repeated Y values.")
         
     n_pairs = int(ngroup_eff * (ngroup_eff - 1) / 2)
 
-    # Матрица всех попарных KS-расстояний
+    # Matrix of all pairwise KS distances
     ks_matrix = np.full((n_pairs, M), np.nan)
 
     for i in range(M):
@@ -201,10 +201,10 @@ def rsa_pairwise_distances(X, Y, ngroup=10):
 
                 count += 1
 
-    # Настоящий Mean Vertical Distance
+    # The actual Maximal Vertical Distance
     mvd = np.mean(ks_matrix, axis=0)
 
-    # Разброс KS
+    # KS spread
     spread = np.max(ks_matrix, axis=0) - np.min(ks_matrix, axis=0)
 
     return ks_matrix, mvd, spread

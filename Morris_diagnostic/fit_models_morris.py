@@ -31,15 +31,15 @@ Y_test = df_test.iloc[:, -1].values
 
 models = {
 
-    # 1. Эталонный Random Forest (базовый ансамбль)
+    # 1. Baseline Random Forest
     "rf_standard": RandomForestRegressor(
         n_estimators=300,
         random_state=42,
         n_jobs=-1
     ),
 
-    # 2. Диагностический XGBoost (высокий global R², но поверхностная глубина max_depth=3 
-    # не справляется со сложными взаимодействиями 3-го и 4-го порядков, проваливая RSA)
+    # 2. Diagnostic XGBoost (high global R², but the shallow depth max_depth=3 / 
+    # cannot handle the complex 3rd- and 4th-order interactions, failing RSA)
     "xgb_diagnostic": XGBRegressor(
         n_estimators=150,
         max_depth=3,
@@ -47,8 +47,8 @@ models = {
         random_state=42
     ),
 
-    # 3. Тюнингованный XGBoost (глубокие деревья max_depth=8, шаг и регуляризация 
-    # для полной структурной реабилитации взаимодействий Морриса)
+    # 3. Tuned XGBoost (deep trees max_depth=8, learning rate and regularization /
+    # for full structural rehabilitation of the Morris interactions)
     "xgb_tuned": XGBRegressor(
         n_estimators=600,
         max_depth=8,

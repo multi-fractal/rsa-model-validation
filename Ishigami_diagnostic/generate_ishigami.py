@@ -130,7 +130,7 @@ if __name__ == "__main__":
     N_TRAIN = 5000
     N_TEST = 5000
     SEED = 42
-    N_NOISE_FEATURES = 7  # Добавляем 7 шумовых признаков для эксперимента с рецензентом
+    N_NOISE_FEATURES = 7
 
     # 1. Clean datasets
     df_train = generate_ishigami_data(n_samples=N_TRAIN, seed=SEED, n_noise=0)
@@ -139,7 +139,7 @@ if __name__ == "__main__":
     df_train.to_csv("ishigami_train.csv", index=False)
     df_test.to_csv("ishigami_test.csv", index=False)
 
-    # 2. Noisy datasets (для демонстрации слепоты R² и силы RSA)
+    # 2. Noisy datasets
     df_train_noisy = generate_ishigami_data(n_samples=N_TRAIN, seed=SEED, n_noise=N_NOISE_FEATURES)
     df_test_noisy = generate_ishigami_data(n_samples=N_TEST, seed=SEED + 1, n_noise=N_NOISE_FEATURES)
 

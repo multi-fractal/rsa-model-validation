@@ -32,14 +32,14 @@ Y_test = df_test.iloc[:, -1].values
 
 models = {
 
-    # 1. Эталонный Random Forest
+    # 1. Baseline Random Forest
     "rf_standard": RandomForestRegressor(
         n_estimators=300,
         random_state=42,
         n_jobs=-1
     ),
 
-    # 2. Диагностический XGBoost (Высокий глобальный R² ~0.95+, но скрытый структурный дефект RSA)
+    # 2. Diagnostic XGBoost (high global R² ~0.95+, but a hidden structural RSA defect)
     "xgb_diagnostic": XGBRegressor(
         n_estimators=150,
         max_depth=3,
@@ -47,7 +47,7 @@ models = {
         random_state=42
     ),
 
-    # 3. Тюнингованный XGBoost (Полная структурная реабилитация через сложную глубину и шаг)
+    # 3. Tuned XGBoost (full structural rehabilitation via greater depth and step size)
     "xgb_tuned": XGBRegressor(
         n_estimators=600,
         max_depth=8,

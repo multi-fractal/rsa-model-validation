@@ -32,7 +32,7 @@ Y_test = df_test.iloc[:, -1].values
 
 models = {
 
-    # 1. Эталонный Random Forest
+    # 1. Baseline Random Forest
     "rf_standard": RandomForestRegressor(
         n_estimators=300,
         max_depth=None,
@@ -40,7 +40,7 @@ models = {
         n_jobs=-1
     ),
 
-    # 2. Диагностический SVR (Высокий R² ~0.94, но скрытая структурная патология)
+    # 2. Diagnostic SVR (high R² ~0.94, but a hidden structural pathology)
     "svr_diagnostic": SVR(
         kernel='rbf',
         C=10.0,
@@ -48,7 +48,7 @@ models = {
         gamma='scale'
     ),
 
-    # 3. Тюнингованный SVR (Исправление структуры через локальное ядро Gamma=0.5)
+    # 3. Tuned SVR (structure fixed via a local kernel, gamma=0.5)
     "svr_tuned_gamma": SVR(
         kernel='rbf',
         C=10.0,
